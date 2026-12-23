@@ -26,4 +26,21 @@
 
 该模式假定会话工作目录是包含 `主AGENT.md` 的控制面项目根目录，不是本模式仓库自身。控制面原有的文档、技能和目录结构不由这个包改写。
 
-模式的声明在 `cordis.patch.yml`，显示元数据在 `locale/`，清单在 `package.json`。
+## 只读控制面板
+
+安装包同时提供一个 DSH 右侧栏只读页面 **控制面**。在控制面模式的会话里，点击输入区左侧的 **控制面** 小按钮即可打开；右侧栏的页面入口里也能找到它。
+
+它显示：
+
+- 当前会话的模式与工作目录；
+- `主AGENT.md`、`AGENTS.md`、`OBJECTIVE.md`、`UNDERSTANDING.md`、`foundation/communication-core.md` 是否存在；
+- `UNDERSTANDING.md` 中「下一轮主导」栏的当前内容；
+- 当前会话的子 Agent 列表与运行状态；
+- 本轮通过 `write`、`edit`、`apply_patch` 直接写回的文件（仅主会话的调用，不含终端的间接修改）；
+- 当前会话已加载事件窗口里的最近工具动作。
+
+面板只读：它通过 `remote.workspaceFiles` 的只读方法读取文件，订阅已有的客户端会话事件与列表状态。`client.js` 不注册工具、提示词段、会话事件或消息，不调用会话发送接口，也不会把面板内容送给主 Agent 或子 Agent。`index.js` 的 Host 端为空实现，仅用于承载浏览器端模块。
+
+面板是观察窗口，不是控制面状态的权威来源：事件窗口可能不含更早的历史，步骤语义仍以会话和控制面原文为准。
+
+模式的声明和控制面板入口在 `cordis.patch.yml`，浏览器端面板在 `client.js`，显示元数据在 `locale/`，清单在 `package.json`。

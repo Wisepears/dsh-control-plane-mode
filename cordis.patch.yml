@@ -128,3 +128,5 @@
           - id: tool-plugin-market
             name: '@deepseek-ai/dsh-plugin-market/tools'
             disabled: true
+    - id: control-plane-panel
+      name: '@wisepears/dsh-control-plane-mode'
