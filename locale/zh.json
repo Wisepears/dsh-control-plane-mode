@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "控制面模式",
+    "description": "在模式选择器中新增「控制面」模式。使用后，主 Agent 以主AGENTS（控制面大师）身份开工并先读 主AGENT.md，再按控制面文档通过 subagent 推进。主 Agent 启动的子 Agent 使用 standard 模式，不继承控制面人格或主 Agent 的对话上下文。请从包含 主AGENT.md 的控制面仓库根目录新建会话；已有会话不会自动切换。"
+  }
+}

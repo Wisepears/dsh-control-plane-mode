@@ -1,0 +1,15 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dsh_control_plane_hub" x1="13.6" y1="13.6" x2="22.4" y2="22.4" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C8DF6"/>
+      <stop offset="1" stop-color="#2563C9"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="14" stroke="#A9C7F8" stroke-width="1.2"/>
+  <path d="M18 18L18 6.2M18 18L27.7 23.6M18 18L8.3 23.6" stroke="#7AA8EC" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="18" cy="6.2" r="2.8" fill="#3183D6"/>
+  <circle cx="8.3" cy="23.6" r="2.8" fill="#3183D6"/>
+  <circle cx="27.7" cy="23.6" r="2.8" fill="#3183D6"/>
+  <circle cx="18" cy="18" r="4.7" fill="url(#dsh_control_plane_hub)"/>
+  <circle cx="18" cy="18" r="1.7" fill="#EAF3FF"/>
+</svg>
