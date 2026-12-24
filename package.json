@@ -1,8 +1,8 @@
 {
   "name": "@wisepears/dsh-control-plane-mode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "与控制面技能配套的 DeepSeek Harness「控制面」Agent 模式。",
+  "description": "与控制面技能配套的 DeepSeek Harness「控制面」Agent 模式、只读观察面板与控制面工作台。",
   "homepage": "https://github.com/Wisepears/dsh-control-plane-mode#readme",
   "bugs": {
     "url": "https://github.com/Wisepears/dsh-control-plane-mode/issues"

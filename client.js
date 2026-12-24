@@ -168,6 +168,298 @@ window.__ModuleLoader__.load({
       'foundation/communication-core.md': 'docRoleCommunication',
     }
 
+    const WB_NS = 'controlPlaneWorkbench'
+    const WB_TAB_ID = '@wisepears/dsh-control-plane-mode/workbench'
+    const WB_TAB_KIND = 'control-plane-workbench'
+    const WB_SKILL_PATH = '.agents/skills/control-domain-workflow/SKILL.md'
+    const WB_VERSION_PATH = '.agents/skills/control-domain-workflow/VERSION'
+    const WB_UNDERSTANDING_PATH = 'UNDERSTANDING.md'
+    const WB_EXPECTED_VERSION = 'v1.0.33'
+    const WB_QUICK_PATHS = ['主AGENT.md', 'OBJECTIVE.md', 'UNDERSTANDING.md', 'ORIGINAL-INTENT.md']
+    const WB_STEP_META = {
+      1: { shortKey: 'step1', actor: 'main', actorShortKey: 'actorMainShort', actorKey: 'stepActor1', nodes: 'M1' },
+      2: { shortKey: 'step2', actor: 'main', actorShortKey: 'actorMainShort', actorKey: 'stepActor2', nodes: 'M2' },
+      3: { shortKey: 'step3', actor: 'sub', actorShortKey: 'actorSubShort', actorKey: 'stepActor3', nodes: 'M3 → S3 → M4' },
+      4: { shortKey: 'step4', actor: 'sub', actorShortKey: 'actorSubShort', actorKey: 'stepActor4', nodes: 'M4R → S4 → M4' },
+      5: { shortKey: 'step5', actor: 'main', actorShortKey: 'actorMainShort', actorKey: 'stepActor5', nodes: 'M5' },
+      6: { shortKey: 'step6', actor: 'main', actorShortKey: 'actorMainShort', actorKey: 'stepActor6', nodes: 'M6' },
+    }
+    const WB_DICTS = {
+      zh: {
+        title: '控制面工作台',
+        eyebrow: 'CONTROL PLANE · WORKBENCH',
+        subtitle: '把流程、提示词和项目文档放到同一个工作面：先在图上定位步骤，再看这一步真正要执行的规则。',
+        openWorkbench: '工作台',
+        openWorkbenchHint: '打开控制面工作台',
+        refresh: '刷新',
+        refreshBusy: '读取中…',
+        fullscreen: '全屏 / 还原',
+        fullscreenHint: '切换右侧栏全屏；全屏更适合讲解',
+        busy: '主 Agent 正在运行',
+        modeControlPlane: '控制面',
+        modeOther: '非控制面',
+        modeWarning: '当前会话不是「控制面」模式。工作台读取的是当前工作区的控制面文件；要按本轮工作，请切到控制面会话。',
+        versionMismatch: '工作台按 {expected} 编写，当前项目的 SKILL.md 是 {actual}；请核对映射或更新工作台。',
+        parseWarning: '当前 SKILL.md 的步骤结构和工作台映射不一致；地图可能不是完整的 1–6 步。',
+        loadingSummary: '正在读取当前会话…',
+        draft: '新会话尚未开始；发送第一条消息后，工作台会读取这个项目的控制面文件。',
+        loading: '正在读取控制面文件…',
+        missingSkill: '未找到控制面工作流：{path}。请确认当前工作区是已初始化的控制面项目。',
+        readSkillError: '读取 SKILL.md 失败：{error}',
+        noSteps: 'SKILL.md 里没有解析到 1–6 步的工作流。',
+        flowTitle: '工作流地图',
+        flowHint: '点一个步骤，查看本步提示词与相关文档。顺序按当前 SKILL.md。',
+        stepNo: '第 {n} 步',
+        step1: '同步原话',
+        step2: '问题域分析',
+        step3: '交流内核',
+        step4: '本轮入口',
+        step5: '控制面核查',
+        step6: '目标对齐 / 交付',
+        actorMainShort: '主',
+        actorSubShort: '子',
+        stepActor1: '主 Agent',
+        stepActor2: '主 Agent · 独立完成',
+        stepActor3: '主 Agent 派发 → 子 Agent 交流内核 → 主 Agent 读回',
+        stepActor4: '主 Agent 选入口 → 子 Agent 本轮入口 → 主 Agent 读回',
+        stepActor5: '主 Agent',
+        stepActor6: '主 Agent',
+        loopTitle: '读产出、回退与出口',
+        loopHint: '图中的决策与回退；按 v1.0.33 的顺序',
+        loop1Title: '读产出后',
+        loop1Text: '3 / 4 每次交回 → 主 Agent 读（M4）→ M4R：继续内核 / 走本轮入口 / 本轮产出完成',
+        loop2Title: '控制面核查 M5',
+        loop2Text: '符合 → M6；控制面断裂 → M2；核对后接回 → S4',
+        loop3Title: '目标对齐 M6',
+        loop3Text: '未满足 → S3 补齐；通过 → 写主导并交付',
+        loop4Title: '交付之后',
+        loop4Text: '用户追问 → 下一轮 M1；不追问 → 结束',
+        promptTitle: '本步提示词',
+        promptMeta: '来自 {path}',
+        promptLinkNote: '复制或放进输入框时，会把提示词里的相对链接改写成项目根路径。',
+        relatedTitle: '相关文档',
+        relatedEmpty: '本步提示词没有直接链接文档。',
+        copy: '复制提示词',
+        insert: '放进输入框',
+        openSkill: '打开 SKILL.md',
+        copied: '已复制本步提示词。',
+        copyFailed: '复制失败，请手动选择提示词文本。',
+        appended: '已追加到输入框，未自动发送；检查后再发送。',
+        appendBlocked: '输入框正在提交或被占用，稍后再试。',
+        appendPreserved: '输入框已有内容，未改动。',
+        appendUnavailable: '当前会话的输入框不可用。',
+        openFailed: '无法打开这个文件。',
+        contextTitle: '本轮上下文',
+        latestUser: '最新用户原话',
+        noUser: '当前会话还没有用户原话。',
+        nextFocus: '下一轮主导',
+        noNext: 'UNDERSTANDING.md 的「下一轮主导」尚未写入。',
+        understandingMissing: '未找到 UNDERSTANDING.md。',
+        quickOpen: '快速打开',
+        boundaryTitle: '上下文与写入边界',
+        boundaryHint: '来自 SKILL.md 的顶层规则；工作台只读取，不改写。',
+        boundaryEmpty: '未解析到边界规则。',
+        boundaryCount: '{n} 条',
+        stepZeroSummary: '0 · 全程规则：即时写回领域面',
+        stepZeroHint: '来自 SKILL.md',
+        footer: '规则、提示词和当前上下文都来自这个工作区的真实文件与会话。工作台不修改这些文件，也不会自动发送消息。',
+      },
+      en: {
+        title: 'Control-plane workbench',
+        eyebrow: 'CONTROL PLANE · WORKBENCH',
+        subtitle: 'Put the workflow, prompts, and project documents on one surface: locate a step on the map, then read what that step actually requires.',
+        openWorkbench: 'Workbench',
+        openWorkbenchHint: 'Open the control-plane workbench',
+        refresh: 'Refresh',
+        refreshBusy: 'Reading…',
+        fullscreen: 'Fullscreen / restore',
+        fullscreenHint: 'Toggle right-sidebar fullscreen; fullscreen is better for presenting',
+        busy: 'Main Agent is running',
+        modeControlPlane: 'Control plane',
+        modeOther: 'Not control plane',
+        modeWarning: 'This session is not in Control-plane mode. The workbench is reading control-plane files from this workspace; switch to a control-plane session to work a round.',
+        versionMismatch: 'The workbench was written for {expected}, but this project’s SKILL.md is {actual}. Check the mapping or update the workbench.',
+        parseWarning: 'The structure of this SKILL.md does not match the workbench mapping; the map may not be a complete 1–6 step flow.',
+        loadingSummary: 'Reading the current session…',
+        draft: 'This new session has not started yet. The workbench reads the project’s control-plane files after its first message.',
+        loading: 'Reading control-plane files…',
+        missingSkill: 'Control-plane workflow not found: {path}. Check that this workspace is an initialized control-plane project.',
+        readSkillError: 'Could not read SKILL.md: {error}',
+        noSteps: 'No 1–6 step workflow was parsed from SKILL.md.',
+        flowTitle: 'Workflow map',
+        flowHint: 'Select a step to see its prompt and documents. The order follows the current SKILL.md.',
+        stepNo: 'Step {n}',
+        step1: 'Sync the user quote',
+        step2: 'Problem-domain analysis',
+        step3: 'Communication kernel',
+        step4: 'This round’s entrance',
+        step5: 'Control-plane check',
+        step6: 'Goal alignment / delivery',
+        actorMainShort: 'Main',
+        actorSubShort: 'Sub',
+        stepActor1: 'Main Agent',
+        stepActor2: 'Main Agent · independently',
+        stepActor3: 'Main Agent dispatches → Sub-Agent kernel → Main Agent reads back',
+        stepActor4: 'Main Agent selects entrance → Sub-Agent delivery → Main Agent reads back',
+        stepActor5: 'Main Agent',
+        stepActor6: 'Main Agent',
+        loopTitle: 'Reading, loops, and exits',
+        loopHint: 'Decisions and returns in the diagram, ordered for v1.0.33',
+        loop1Title: 'After reading an output',
+        loop1Text: '3 / 4 return → Main Agent reads (M4) → M4R: another kernel / go to this round’s entrance / run the control-plane check',
+        loop2Title: 'Control-plane check M5',
+        loop2Text: 'Pass → M6; control-plane break → M2; resume at entrance → S4',
+        loop3Title: 'Goal alignment M6',
+        loop3Text: 'Unmet items → S3; pass → write next leadership and deliver',
+        loop4Title: 'After delivery',
+        loop4Text: 'User follow-up → next-round M1; no follow-up → end',
+        promptTitle: 'This step’s prompt',
+        promptMeta: 'From {path}',
+        promptLinkNote: 'Copy or insert rewrites relative links to project-root paths.',
+        relatedTitle: 'Related documents',
+        relatedEmpty: 'This step’s prompt directly links no documents.',
+        copy: 'Copy prompt',
+        insert: 'Insert into composer',
+        openSkill: 'Open SKILL.md',
+        copied: 'Copied this step’s prompt.',
+        copyFailed: 'Copy failed; select the prompt text manually.',
+        appended: 'Appended to the composer; it was not sent. Review it, then send.',
+        appendBlocked: 'The composer is submitting or unavailable right now. Try again shortly.',
+        appendPreserved: 'The composer already had content and was left unchanged.',
+        appendUnavailable: 'The composer is unavailable for this session.',
+        openFailed: 'Could not open this file.',
+        contextTitle: 'This round’s context',
+        latestUser: 'Latest user message',
+        noUser: 'This session has no user message yet.',
+        nextFocus: 'Next-round leadership',
+        noNext: 'The “Next focus” section in UNDERSTANDING.md has not been written.',
+        understandingMissing: 'UNDERSTANDING.md was not found.',
+        quickOpen: 'Quick open',
+        boundaryTitle: 'Context and write boundaries',
+        boundaryHint: 'Top-level rules from SKILL.md; the workbench only reads them.',
+        boundaryEmpty: 'No boundary rules were parsed.',
+        boundaryCount: '{n} items',
+        stepZeroSummary: '0 · always-on rule: write domain docs back immediately',
+        stepZeroHint: 'From SKILL.md',
+        footer: 'Rules, prompts, and current context come from real files and the session in this workspace. The workbench edits nothing and never sends a message automatically.',
+      },
+    }
+    const WB_CSS = `
+      .cpw-root {
+        --cpw-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+        min-height: 100%;
+        box-sizing: border-box;
+        padding: 18px 20px 34px;
+        background: var(--dsw-alias-bg-base);
+        color: var(--dsw-alias-label-primary);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .cpw-root *, .cpw-root *::before, .cpw-root *::after { box-sizing: border-box; }
+      .cpw-root button:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+      .cpw-shell { width: 100%; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+      .cpw-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+      .cpw-brand { display: flex; align-items: flex-start; gap: 10px; flex: 1 1 260px; min-width: 0; }
+      .cpw-brand > svg { flex: 0 0 auto; margin-top: 3px; color: var(--dsw-alias-brand-primary); }
+      .cpw-brand-copy { min-width: 0; }
+      .cpw-eyebrow { margin: 0 0 2px; color: var(--dsw-alias-label-secondary); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+      .cpw-title { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; }
+      .cpw-subtitle { margin: 4px 0 0; color: var(--dsw-alias-label-secondary); font-size: 12px; max-width: 760px; }
+      .cpw-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+      .cpw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font: inherit; font-size: 12px; line-height: 1.5; padding: 4px 9px; cursor: pointer; }
+      .cpw-btn:hover:not(:disabled) { border-color: var(--dsw-alias-border-l2); color: var(--dsw-alias-label-primary); }
+      .cpw-btn:disabled { opacity: .55; cursor: default; }
+      .cpw-btn-primary { border-color: var(--dsw-alias-brand-primary); background: var(--dsw-alias-brand-primary); color: var(--dsw-alias-bg-base); }
+      .cpw-btn-primary:hover:not(:disabled) { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-bg-base); opacity: .9; }
+      .cpw-btn-ghost { border-color: transparent; background: transparent; }
+      .cpw-btn-ghost:hover:not(:disabled) { border-color: var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-layer-2); }
+      .cpw-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: -3px; }
+      .cpw-pill { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 999px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font-size: 10.5px; line-height: 1.7; white-space: nowrap; }
+      .cpw-pill-main { color: var(--dsw-alias-brand-primary); border-color: var(--dsw-alias-brand-primary); }
+      .cpw-pill-sub { color: var(--dsw-alias-state-success-primary); border-color: var(--dsw-alias-state-success-primary); }
+      .cpw-pill-warn { color: var(--dsw-alias-state-warn-primary); border-color: var(--dsw-alias-state-warn-primary); }
+      .cpw-cwd { max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dsw-alias-label-secondary); font: 10.5px/1.7 var(--cpw-mono); }
+      .cpw-warning { margin: 0; padding: 8px 11px; border: 1px solid var(--dsw-alias-state-warn-primary); border-radius: 10px; color: var(--dsw-alias-state-warn-primary); background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 7%, transparent); font-size: 12px; line-height: 1.55; }
+      .cpw-state-card { padding: 16px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 14px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-secondary); font-size: 12px; }
+      .cpw-layout { display: grid; grid-template-columns: minmax(235px, 300px) minmax(0, 1fr); align-items: start; gap: 14px; }
+      .cpw-side, .cpw-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+      .cpw-card { min-width: 0; padding: 14px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 14px; background: var(--dsw-alias-bg-layer-1); }
+      .cpw-card-title { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: .01em; line-height: 1.4; }
+      .cpw-card-sub { margin: 3px 0 9px; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.5; }
+      .cpw-step-list { display: flex; flex-direction: column; }
+      .cpw-step { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 8px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+      .cpw-step:hover { background: var(--dsw-alias-bg-layer-2); }
+      .cpw-step[aria-pressed="true"] { border-color: var(--dsw-alias-brand-primary); background: var(--dsw-alias-bg-layer-2); }
+      .cpw-step-num { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border: 1px solid var(--dsw-alias-border-l2); border-radius: 50%; color: var(--dsw-alias-label-secondary); font-size: 11px; font-weight: 650; }
+      .cpw-step[aria-pressed="true"] .cpw-step-num { border-color: var(--dsw-alias-brand-primary); background: var(--dsw-alias-brand-primary); color: var(--dsw-alias-bg-base); }
+      .cpw-step-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+      .cpw-step-name { font-size: 13px; font-weight: 600; line-height: 1.4; }
+      .cpw-step-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dsw-alias-label-secondary); font-size: 10px; line-height: 1.45; }
+      .cpw-step .cpw-pill { flex: 0 0 auto; }
+      .cpw-connector { width: 1px; height: 11px; margin-left: 21px; border-left: 1px dashed var(--dsw-alias-border-l2); }
+      .cpw-loop-card { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--dsw-alias-border-l1); }
+      .cpw-loops { display: flex; flex-direction: column; gap: 8px; }
+      .cpw-loop { padding-left: 9px; border-left: 2px solid var(--dsw-alias-border-l2); }
+      .cpw-loop-title { display: block; margin: 0 0 1px; color: var(--dsw-alias-label-primary); font-size: 11.5px; font-weight: 650; line-height: 1.45; }
+      .cpw-loop-text { display: block; color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.55; }
+      .cpw-context-block + .cpw-context-block { margin-top: 10px; }
+      .cpw-label { margin: 0 0 4px; color: var(--dsw-alias-label-secondary); font-size: 10.5px; font-weight: 600; }
+      .cpw-quote { margin: 0; padding: 8px 10px; border-left: 2px solid var(--dsw-alias-brand-primary); border-radius: 0 8px 8px 0; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 112px; overflow: auto; }
+      .cpw-next { margin: 0; padding: 8px 10px; border-left: 2px solid var(--dsw-alias-border-l2); border-radius: 0 8px 8px 0; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 96px; overflow: auto; }
+      .cpw-muted { margin: 0; color: var(--dsw-alias-label-secondary); font-size: 11.5px; line-height: 1.55; }
+      .cpw-quick { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+      .cpw-file-btn { border: 1px solid var(--dsw-alias-border-l1); border-radius: 6px; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-secondary); font: 10.5px/1.7 var(--cpw-mono); padding: 2px 7px; cursor: pointer; }
+      .cpw-file-btn:hover { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-label-primary); }
+      .cpw-detail { padding: 16px 18px 18px; }
+      .cpw-detail-head { display: flex; align-items: flex-start; gap: 11px; }
+      .cpw-detail-index { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--dsw-alias-brand-primary); color: var(--dsw-alias-bg-base); font-size: 16px; font-weight: 700; }
+      .cpw-detail-title-wrap { flex: 1; min-width: 0; }
+      .cpw-detail-title { margin: 0; font-size: 19px; font-weight: 650; letter-spacing: -.01em; line-height: 1.35; overflow-wrap: anywhere; }
+      .cpw-detail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; }
+      .cpw-actor { color: var(--dsw-alias-label-secondary); font-size: 11px; line-height: 1.5; }
+      .cpw-prompt { margin-top: 13px; padding: 12px 13px; border: 1px solid var(--dsw-alias-border-l1); border-left: 2px solid var(--dsw-alias-brand-primary); border-radius: 0 10px 10px 0; background: var(--dsw-alias-bg-layer-2); }
+      .cpw-prompt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-bottom: 7px; }
+      .cpw-prompt-title { color: var(--dsw-alias-label-secondary); font-size: 11px; font-weight: 650; letter-spacing: .02em; }
+      .cpw-prompt-source { margin-left: auto; color: var(--dsw-alias-label-secondary); font: 10px/1.5 var(--cpw-mono); overflow-wrap: anywhere; }
+      .cpw-prompt-text { color: var(--dsw-alias-label-primary); font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; }
+      .cpw-inline-link { display: inline; border: 0; padding: 0; background: transparent; color: var(--dsw-alias-brand-primary); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+      .cpw-inline-link:hover { opacity: .75; }
+      .cpw-inline-code { padding: 1px 4px; border-radius: 4px; background: var(--dsw-alias-bg-layer-1); font: .92em/1.4 var(--cpw-mono); }
+      .cpw-related { margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--dsw-alias-border-l1); }
+      .cpw-related-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+      .cpw-related-title { color: var(--dsw-alias-label-secondary); font-size: 11px; font-weight: 650; }
+      .cpw-doc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .cpw-doc-chip { display: inline-flex; align-items: baseline; gap: 5px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font: 11px/1.6 var(--cpw-mono); padding: 3px 8px; cursor: pointer; text-align: left; }
+      .cpw-doc-chip:hover { border-color: var(--dsw-alias-brand-primary); }
+      .cpw-doc-anchor { color: var(--dsw-alias-label-secondary); font-size: 10px; }
+      .cpw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px; }
+      .cpw-notice { margin-top: 10px; padding: 7px 9px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-layer-2); font-size: 11.5px; line-height: 1.55; }
+      .cpw-notice-ok { border-color: var(--dsw-alias-state-success-primary); color: var(--dsw-alias-state-success-primary); }
+      .cpw-notice-error { border-color: var(--dsw-alias-state-warn-primary); color: var(--dsw-alias-state-warn-primary); }
+      .cpw-note { margin: 8px 0 0; color: var(--dsw-alias-label-secondary); font-size: 10.5px; line-height: 1.55; }
+      .cpw-details { overflow: hidden; border: 1px solid var(--dsw-alias-border-l1); border-radius: 12px; background: var(--dsw-alias-bg-layer-1); }
+      .cpw-details > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; padding: 10px 13px; color: var(--dsw-alias-label-primary); font-size: 12px; font-weight: 650; line-height: 1.45; cursor: pointer; list-style: none; }
+      .cpw-details > summary::-webkit-details-marker { display: none; }
+      .cpw-details > summary::before { content: '▸'; color: var(--dsw-alias-label-secondary); font-size: 10px; }
+      .cpw-details[open] > summary::before { content: '▾'; }
+      .cpw-details-hint { margin-left: auto; color: var(--dsw-alias-label-secondary); font-size: 10.5px; font-weight: 400; }
+      .cpw-details-body { padding: 0 14px 13px; }
+      .cpw-rule-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; }
+      .cpw-rule-item { padding-left: 11px; border-left: 2px solid var(--dsw-alias-border-l1); color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+      .cpw-rule-item strong { font-weight: 650; }
+      .cpw-zero-text { margin: 0; color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+      .cpw-footer { margin: 0; color: var(--dsw-alias-label-secondary); font-size: 10.5px; line-height: 1.6; }
+      @media (max-width: 860px) {
+        .cpw-root { padding: 14px 12px 28px; }
+        .cpw-layout { display: flex; flex-direction: column; align-items: stretch; }
+        .cpw-side { display: contents; }
+        .cpw-rail-card { order: 1; }
+        .cpw-main { order: 2; }
+        .cpw-context-card { order: 3; }
+        .cpw-title { font-size: 20px; }
+      }
+    `
+
     const S = {
       root: {
         boxSizing: 'border-box',
@@ -989,6 +1281,723 @@ window.__ModuleLoader__.load({
       )
     }
 
+    // ---------------------------------------------------------------------
+    // Control-plane workbench (v1)
+    // A session-bound, read-only reader for the real control-plane files plus
+    // two explicit prompt actions: copy, or append to the current composer
+    // draft. It never sends a message and never edits project files.
+    // ---------------------------------------------------------------------
+
+    function WorkbenchGlyph({ size = 16 }) {
+      return h(
+        'svg',
+        {
+          width: size,
+          height: size,
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          'aria-hidden': true,
+          style: { display: 'block', flex: '0 0 auto' },
+        },
+        h('rect', { x: 3, y: 4, width: 18, height: 16, rx: 3, stroke: 'currentColor', strokeWidth: 1.6, opacity: 0.45 }),
+        h('path', { d: 'M3 9h18M9 9v11', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', opacity: 0.65 }),
+        h('path', { d: 'M11.4 12.4h6M11.4 15.7h4.2', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', opacity: 0.8 }),
+      )
+    }
+
+    function OpenWorkbenchButton(props) {
+      const [visible, setVisible] = useState(false)
+      useEffect(() => {
+        let active = true
+        const update = () => {
+          if (!active) return
+          let preset
+          try { preset = props.getPreset() } catch (_error) { preset = undefined }
+          setVisible(preset === 'control-plane')
+        }
+        update()
+        const stop = props.subscribe(update)
+        return () => { active = false; if (typeof stop === 'function') stop() }
+      }, [props])
+      if (!visible) return null
+      const title = tFor(props, 'openWorkbenchHint')
+      return h(
+        'button',
+        {
+          type: 'button',
+          style: S.trigger,
+          onClick: props.openPanel,
+          title,
+          'aria-label': title,
+        },
+        h(WorkbenchGlyph, { size: 15 }),
+        h('span', null, tFor(props, 'openWorkbench')),
+      )
+    }
+
+    function stripSourceMarkers(text) {
+      let value = String(text ?? '')
+      let previous = null
+      while (value !== previous) {
+        previous = value
+        value = value
+          .replace(/^\s*＜\/?\?\.\.\.!＞\s*/u, '')
+          .replace(/\s*＜\/?\?\.\.\.!＞\s*$/u, '')
+          .replace(/^\s*＜\/?!!＞\s*/u, '')
+          .replace(/\s*＜\/?!!＞\s*$/u, '')
+      }
+      return value.trim()
+    }
+
+    function decodePathPart(value) {
+      try { return decodeURIComponent(value) } catch (_error) { return value }
+    }
+
+    function normalizePathSegments(value) {
+      const parts = String(value ?? '').replace(/\\/gu, '/').split('/')
+      const out = []
+      for (const part of parts) {
+        if (part === '' || part === '.') continue
+        if (part === '..') { out.pop(); continue }
+        out.push(part)
+      }
+      return out.join('/')
+    }
+
+    function resolveSkillHref(href) {
+      const raw = String(href ?? '').trim()
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/iu.test(raw)) return { kind: 'external', href: raw }
+      if (raw.startsWith('#')) return { kind: 'anchor', path: WB_SKILL_PATH, anchor: raw.slice(1), href: raw }
+      const hash = raw.indexOf('#')
+      const filePart = hash < 0 ? raw : raw.slice(0, hash)
+      const anchor = hash < 0 ? '' : raw.slice(hash + 1)
+      const withoutLeading = filePart.replace(/^\/+/u, '')
+      const joined = filePart.startsWith('/')
+        ? withoutLeading
+        : `.agents/skills/control-domain-workflow/${withoutLeading}`
+      return {
+        kind: 'local',
+        path: normalizePathSegments(decodePathPart(joined)),
+        anchor,
+        href: raw,
+      }
+    }
+
+    function linkDisplayTarget(resolved) {
+      if (resolved.kind === 'external') return resolved.href
+      return resolved.path + (resolved.anchor ? `#${resolved.anchor}` : '')
+    }
+
+    function tokenizeInline(text) {
+      const source = String(text ?? '')
+      const tokens = []
+      const pattern = /(\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^)\n]+\)|`[^`\n]+`)/gu
+      let last = 0
+      let match
+      while ((match = pattern.exec(source)) !== null) {
+        if (match.index > last) tokens.push({ type: 'text', text: source.slice(last, match.index) })
+        const token = match[0]
+        if (token.startsWith('**')) {
+          tokens.push({ type: 'bold', children: tokenizeInline(token.slice(2, -2)) })
+        } else if (token.startsWith('[')) {
+          const link = /^\[([^\]\n]+)\]\(([^)\n]+)\)$/u.exec(token)
+          tokens.push({ type: 'link', label: link[1], href: link[2], resolved: resolveSkillHref(link[2]) })
+        } else {
+          tokens.push({ type: 'code', text: token.slice(1, -1) })
+        }
+        last = match.index + token.length
+      }
+      if (last < source.length) tokens.push({ type: 'text', text: source.slice(last) })
+      return tokens
+    }
+
+    function renderInlineTokens(tokens, keyPrefix, openLocal) {
+      const out = []
+      for (let index = 0; index < tokens.length; index += 1) {
+        const token = tokens[index]
+        const key = `${keyPrefix}-${index}`
+        if (token.type === 'text') {
+          out.push(token.text)
+        } else if (token.type === 'code') {
+          out.push(h('code', { key, className: 'cpw-inline-code' }, token.text))
+        } else if (token.type === 'bold') {
+          out.push(h('strong', { key }, renderInlineTokens(token.children, `${key}-b`, openLocal)))
+        } else if (token.type === 'link') {
+          if (token.resolved.kind === 'local' || token.resolved.kind === 'anchor') {
+            out.push(h(
+              'button',
+              {
+                key,
+                type: 'button',
+                className: 'cpw-inline-link',
+                title: linkDisplayTarget(token.resolved),
+                onClick: () => openLocal(token.resolved.path),
+              },
+              renderInlineTokens(tokenizeInline(token.label), `${key}-l`, openLocal),
+            ))
+          } else {
+            out.push(h(
+              'a',
+              { key, className: 'cpw-inline-link', href: token.resolved.href, target: '_blank', rel: 'noreferrer noopener' },
+              token.label,
+            ))
+          }
+        }
+      }
+      return out
+    }
+
+    function parseSkillWorkflow(text) {
+      const source = String(text ?? '').replace(/\r\n?/gu, '\n')
+      const lines = source.split('\n')
+      const steps = []
+      const boundary = []
+      let stepZero = null
+      let inBoundary = false
+      for (let i = 0; i < lines.length; i += 1) {
+        const line = lines[i].trim()
+        if (!inBoundary && /^\*\*上下文与写入边界。\*\*/u.test(line)) {
+          inBoundary = true
+          continue
+        }
+        if (inBoundary) {
+          if (/^0\.\s+\*\*/u.test(line)) {
+            inBoundary = false
+          } else {
+            if (line.startsWith('- ')) boundary.push(line.slice(2).trim())
+            continue
+          }
+        }
+        const match = /^(\d+)\.\s+\*\*(.+?)\*\*\s*([\s\S]*)$/u.exec(line)
+        if (!match) continue
+        const number = Number(match[1])
+        const item = {
+          number,
+          title: stripSourceMarkers(match[2]).replace(/[。.]\s*$/u, '').trim(),
+          body: stripSourceMarkers(match[3]).trim(),
+          raw: stripSourceMarkers(line),
+          lineNumber: i + 1,
+        }
+        if (number === 0) stepZero = item
+        else if (number >= 1 && number <= 6) steps.push(item)
+      }
+      const keywords = ['同步', '问题域', '内核', '入口', '核查', '交付']
+      const warnings = []
+      if (steps.length !== 6) {
+        warnings.push('step-count')
+      } else {
+        for (let i = 0; i < 6; i += 1) {
+          if (!steps[i].title.includes(keywords[i])) warnings.push(`step-${i + 1}-shape`)
+        }
+      }
+      return { steps, boundary, stepZero, warnings }
+    }
+
+    function collectStepDocs(text) {
+      const docs = []
+      const seen = new Set()
+      const pattern = /\[([^\]\n]+)\]\(([^)\n]+)\)/gu
+      let match
+      while ((match = pattern.exec(String(text ?? ''))) !== null) {
+        const resolved = resolveSkillHref(match[2])
+        if (resolved.kind !== 'local') continue
+        const key = `${resolved.path}#${resolved.anchor}`
+        if (seen.has(key)) continue
+        seen.add(key)
+        docs.push({ key, label: match[1], path: resolved.path, anchor: resolved.anchor, href: resolved.href })
+      }
+      return docs
+    }
+
+    function rewritePromptLinks(text) {
+      return String(text ?? '').replace(/\[([^\]\n]+)\]\(([^)\n]+)\)/gu, (whole, label, href) => {
+        const resolved = resolveSkillHref(href)
+        if (resolved.kind === 'local' || resolved.kind === 'anchor') {
+          return `[${label}](${resolved.path}${resolved.anchor ? `#${resolved.anchor}` : ''})`
+        }
+        return whole
+      })
+    }
+
+    function stepPromptForUse(step) {
+      return rewritePromptLinks(stripSourceMarkers(step.raw).trim())
+    }
+
+    function latestUserPrompt(events) {
+      const list = Array.isArray(events) ? events : []
+      for (let i = list.length - 1; i >= 0; i -= 1) {
+        const event = list[i]
+        if (!isDirectUserEvent(event)) continue
+        const content = event?.data?.content ?? event?.data?.message?.content
+        if (!Array.isArray(content)) continue
+        const text = content
+          .flatMap(block => block?.type === 'text' && typeof block.text === 'string' ? [block.text] : [])
+          .join('')
+        if (text.trim() !== '') return text.trim()
+      }
+      return ''
+    }
+
+    function documentBaseName(path) {
+      const parts = String(path ?? '').split('/')
+      return parts[parts.length - 1] || String(path ?? '')
+    }
+
+    function ControlPlaneWorkbench(props) {
+      const sessionId = props.sessionId
+      const label = key => tFor(props, key)
+      const [summary, setSummary] = useState(null)
+      const [events, setEvents] = useState([])
+      const [docs, setDocs] = useState({ loading: true, draft: false, skill: null, version: null, understanding: null })
+      const [refreshNonce, setRefreshNonce] = useState(0)
+      const [selectedStep, setSelectedStep] = useState(1)
+      const [notice, setNotice] = useState(null)
+      const reload = useCallback(() => {
+        setNotice(null)
+        setRefreshNonce(value => value + 1)
+      }, [])
+      const summaryLoaded = summary !== null
+      const sessionBlank = summary?.blank === true
+
+      useEffect(() => {
+        setSelectedStep(1)
+        setNotice(null)
+        setDocs({ loading: true, draft: false, skill: null, version: null, understanding: null })
+      }, [sessionId])
+
+      useEffect(() => {
+        let active = true
+        let lastEvents = ''
+        let lastSummary = ''
+        const update = () => {
+          if (!active) return
+          try {
+            const nextEvents = props.getEntries()
+            const last = nextEvents.length > 0 ? nextEvents[nextEvents.length - 1] : null
+            const eventSig = `${nextEvents.length}|${last?.seq ?? ''}`
+            if (eventSig !== lastEvents) {
+              lastEvents = eventSig
+              setEvents(nextEvents)
+            }
+            const nextSummary = props.getSummary()
+            const summarySig = JSON.stringify([
+              nextSummary?.blank,
+              nextSummary?.displayTitle,
+              nextSummary?.cwd,
+              nextSummary?.running,
+              nextSummary?.projectionValues?.agentPreset,
+            ])
+            if (summarySig !== lastSummary) {
+              lastSummary = summarySig
+              setSummary(nextSummary)
+            }
+          } catch (_error) {
+            // Transient binding loss keeps the last readable snapshot on screen.
+          }
+        }
+        update()
+        let stopEvents
+        let stopList
+        try { stopEvents = props.subscribeEvents(update) } catch (_error) { stopEvents = undefined }
+        try { stopList = props.subscribeList(update) } catch (_error) { stopList = undefined }
+        return () => {
+          active = false
+          if (typeof stopEvents === 'function') stopEvents()
+          if (typeof stopList === 'function') stopList()
+        }
+      }, [sessionId, refreshNonce])
+
+      useEffect(() => {
+        let active = true
+        const controller = new AbortController()
+        if (!summaryLoaded) return () => { active = false; controller.abort() }
+        if (sessionBlank) {
+          setDocs({ loading: false, draft: true, skill: null, version: null, understanding: null })
+          return () => { active = false; controller.abort() }
+        }
+        setDocs(previous => ({ ...previous, loading: true, draft: false }))
+        const read = async (path, limit) => {
+          const result = await settled(() => props.readFile(path, { offset: 1, limit }, controller.signal))
+          return result.ok ? { ok: true, text: result.value?.text ?? '' } : { ok: false, error: result.error }
+        }
+        Promise.all([
+          read(WB_SKILL_PATH, 400),
+          read(WB_VERSION_PATH, 10),
+          read(WB_UNDERSTANDING_PATH, 600),
+        ]).then(([skill, version, understanding]) => {
+          if (!active) return
+          setDocs({ loading: false, draft: false, skill, version, understanding })
+        }).catch(error => {
+          if (active) setDocs({ loading: false, draft: false, skill: { ok: false, error }, version: null, understanding: null })
+        })
+        return () => { active = false; controller.abort() }
+      }, [sessionId, refreshNonce, summaryLoaded, sessionBlank])
+
+      const parsed = docs.skill && docs.skill.ok ? parseSkillWorkflow(docs.skill.text) : null
+      const versionText = docs.version && docs.version.ok ? String(docs.version.text ?? '').trim() : ''
+      const steps = parsed?.steps ?? []
+      const activeStep = steps.find(step => step.number === selectedStep) ?? steps[0] ?? null
+      const activeMeta = activeStep ? WB_STEP_META[activeStep.number] ?? null : null
+      const latestUser = latestUserPrompt(events)
+      const leadership = docs.understanding && docs.understanding.ok ? extractLeadership(docs.understanding.text) : ''
+      const presetId = summary?.projectionValues?.agentPreset
+      const isControlPlane = presetId === 'control-plane'
+      const warnings = []
+      if (summaryLoaded && !isControlPlane) warnings.push(label('modeWarning'))
+      if (versionText !== '' && versionText !== WB_EXPECTED_VERSION) {
+        warnings.push(label('versionMismatch').replace('{expected}', WB_EXPECTED_VERSION).replace('{actual}', versionText))
+      }
+      if (parsed && parsed.warnings.length > 0) warnings.push(label('parseWarning'))
+
+      const openLocal = path => {
+        try { props.openWorkspacePath(path) } catch (_error) { setNotice({ kind: 'error', text: label('openFailed') }) }
+      }
+
+      const copyPrompt = async () => {
+        if (!activeStep) return
+        try {
+          if (typeof navigator === 'undefined' || !navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+            throw new Error('clipboard unavailable')
+          }
+          await navigator.clipboard.writeText(stepPromptForUse(activeStep))
+          setNotice({ kind: 'ok', text: label('copied') })
+        } catch (_error) {
+          setNotice({ kind: 'error', text: label('copyFailed') })
+        }
+      }
+
+      const insertPrompt = () => {
+        if (!activeStep) return
+        let result = 'unavailable'
+        try { result = props.appendToDraft(stepPromptForUse(activeStep)) } catch (_error) { result = 'unavailable' }
+        if (result === 'applied') setNotice({ kind: 'ok', text: label('appended') })
+        else if (result === 'blocked') setNotice({ kind: 'error', text: label('appendBlocked') })
+        else if (result === 'preserved') setNotice({ kind: 'info', text: label('appendPreserved') })
+        else setNotice({ kind: 'error', text: label('appendUnavailable') })
+      }
+
+      const toggleFullscreen = () => {
+        try { props.toggleFullscreen() } catch (_error) { /* the built-in strip control remains available */ }
+      }
+
+      let body
+      if (!summaryLoaded) {
+        body = h('div', { className: 'cpw-state-card' }, label('loadingSummary'))
+      } else if (sessionBlank) {
+        body = h('div', { className: 'cpw-state-card' }, label('draft'))
+      } else if (docs.loading || docs.skill === null) {
+        body = h('div', { className: 'cpw-state-card' }, label('loading'))
+      } else if (!docs.skill.ok) {
+        const detail = errorText(docs.skill.error)
+        const missing = docs.skill.error?.code === 'workspace-file/not-found'
+          || /not[ -]?found|ENOENT/iu.test(detail)
+        body = h(
+          'div',
+          { className: 'cpw-state-card' },
+          missing
+            ? label('missingSkill').replace('{path}', WB_SKILL_PATH)
+            : label('readSkillError').replace('{error}', detail || 'unknown'),
+        )
+      } else if (!parsed || steps.length === 0) {
+        body = h('div', { className: 'cpw-state-card' }, label('noSteps'))
+      } else {
+        const rail = h(
+          'section',
+          { className: 'cpw-card cpw-rail-card', 'aria-label': label('flowTitle') },
+          h('h3', { className: 'cpw-card-title' }, label('flowTitle')),
+          h('p', { className: 'cpw-card-sub' }, label('flowHint')),
+          h('div', { className: 'cpw-step-list' }, steps.map((step, index) => {
+            const meta = WB_STEP_META[step.number] ?? {
+              shortKey: '',
+              actor: 'main',
+              actorShortKey: 'actorMainShort',
+              actorKey: '',
+              nodes: '',
+            }
+            const pressed = activeStep !== null && step.number === activeStep.number
+            return h(
+              React.Fragment,
+              { key: step.number },
+              index > 0 ? h('div', { className: 'cpw-connector', 'aria-hidden': true }) : null,
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'cpw-step',
+                  'aria-pressed': pressed,
+                  onClick: () => { setSelectedStep(step.number); setNotice(null) },
+                },
+                h('span', { className: 'cpw-step-num' }, step.number),
+                h(
+                  'span',
+                  { className: 'cpw-step-copy' },
+                  h('span', { className: 'cpw-step-name' }, label(meta.shortKey)),
+                  h('span', { className: 'cpw-step-meta' }, meta.nodes),
+                ),
+                h('span', { className: `cpw-pill ${meta.actor === 'sub' ? 'cpw-pill-sub' : 'cpw-pill-main'}` }, label(meta.actorShortKey)),
+              ),
+            )
+          })),
+          h(
+            'div',
+            { className: 'cpw-loop-card' },
+            h('h4', { className: 'cpw-card-title', style: { marginBottom: '2px' } }, label('loopTitle')),
+            h('p', { className: 'cpw-card-sub', style: { margin: '2px 0 9px' } }, label('loopHint')),
+            h('div', { className: 'cpw-loops' }, [1, 2, 3, 4].map(number => h(
+              'div',
+              { key: number, className: 'cpw-loop' },
+              h('span', { className: 'cpw-loop-title' }, label(`loop${number}Title`)),
+              h('span', { className: 'cpw-loop-text' }, label(`loop${number}Text`)),
+            ))),
+          ),
+        )
+
+        const contextCard = h(
+          'section',
+          { className: 'cpw-card cpw-context-card', 'aria-label': label('contextTitle') },
+          h('h3', { className: 'cpw-card-title' }, label('contextTitle')),
+          h(
+            'div',
+            { className: 'cpw-context-block', style: { marginTop: '9px' } },
+            h('div', { className: 'cpw-label' }, label('latestUser')),
+            latestUser !== ''
+              ? h('div', { className: 'cpw-quote' }, latestUser)
+              : h('p', { className: 'cpw-muted' }, label('noUser')),
+          ),
+          h(
+            'div',
+            { className: 'cpw-context-block' },
+            h('div', { className: 'cpw-label' }, label('nextFocus')),
+            leadership !== ''
+              ? h('div', { className: 'cpw-next' }, leadership)
+              : h(
+                'p',
+                { className: 'cpw-muted' },
+                docs.understanding && !docs.understanding.ok ? label('understandingMissing') : label('noNext'),
+              ),
+          ),
+          h(
+            'div',
+            { className: 'cpw-context-block' },
+            h('div', { className: 'cpw-label' }, label('quickOpen')),
+            h('div', { className: 'cpw-quick' }, WB_QUICK_PATHS.map(path => h(
+              'button',
+              {
+                key: path,
+                type: 'button',
+                className: 'cpw-file-btn',
+                title: path,
+                onClick: () => openLocal(path),
+              },
+              path,
+            ))),
+          ),
+        )
+
+        let detail = null
+        if (activeStep && activeMeta) {
+          const activeDocs = collectStepDocs(activeStep.body)
+          const promptTokens = tokenizeInline(activeStep.body)
+          const actorClass = activeMeta.actor === 'sub' ? 'cpw-pill-sub' : 'cpw-pill-main'
+          detail = h(
+            'section',
+            { className: 'cpw-card cpw-detail', 'aria-label': activeStep.title },
+            h(
+              'div',
+              { className: 'cpw-detail-head' },
+              h('div', { className: 'cpw-detail-index' }, activeStep.number),
+              h(
+                'div',
+                { className: 'cpw-detail-title-wrap' },
+                h(
+                  'div',
+                  { className: 'cpw-detail-meta' },
+                  h('span', { className: 'cpw-eyebrow', style: { margin: 0 } }, label('stepNo').replace('{n}', String(activeStep.number))),
+                  h('span', { className: `cpw-pill ${actorClass}` }, label(activeMeta.actorShortKey)),
+                  h('span', { className: 'cpw-pill' }, activeMeta.nodes),
+                ),
+                h('h3', { className: 'cpw-detail-title' }, activeStep.title),
+                h('div', { className: 'cpw-actor', style: { marginTop: '4px' } }, label(activeMeta.actorKey)),
+              ),
+            ),
+            h(
+              'div',
+              { className: 'cpw-prompt' },
+              h(
+                'div',
+                { className: 'cpw-prompt-head' },
+                h('span', { className: 'cpw-prompt-title' }, label('promptTitle')),
+                h('span', { className: 'cpw-prompt-source' }, label('promptMeta').replace('{path}', WB_SKILL_PATH)),
+              ),
+              h('div', { className: 'cpw-prompt-text' }, renderInlineTokens(promptTokens, 'prompt', openLocal)),
+            ),
+            h(
+              'div',
+              { className: 'cpw-related' },
+              h(
+                'div',
+                { className: 'cpw-related-head' },
+                h('span', { className: 'cpw-related-title' }, label('relatedTitle')),
+              ),
+              activeDocs.length === 0
+                ? h('p', { className: 'cpw-muted' }, label('relatedEmpty'))
+                : h('div', { className: 'cpw-doc-chips' }, activeDocs.map(doc => h(
+                  'button',
+                  {
+                    key: doc.key,
+                    type: 'button',
+                    className: 'cpw-doc-chip',
+                    title: `${doc.path}${doc.anchor ? `#${doc.anchor}` : ''}`,
+                    onClick: () => openLocal(doc.path),
+                  },
+                  h('span', null, documentBaseName(doc.path)),
+                  doc.anchor ? h('span', { className: 'cpw-doc-anchor' }, `#${doc.anchor}`) : null,
+                ))),
+            ),
+            h(
+              'div',
+              { className: 'cpw-actions' },
+              h('button', { type: 'button', className: 'cpw-btn cpw-btn-primary', onClick: insertPrompt }, label('insert')),
+              h('button', { type: 'button', className: 'cpw-btn', onClick: copyPrompt }, label('copy')),
+              h('button', { type: 'button', className: 'cpw-btn cpw-btn-ghost', onClick: () => openLocal(WB_SKILL_PATH) }, label('openSkill')),
+            ),
+            notice
+              ? h(
+                'div',
+                {
+                  className: `cpw-notice ${notice.kind === 'ok' ? 'cpw-notice-ok' : notice.kind === 'error' ? 'cpw-notice-error' : ''}`,
+                  role: 'status',
+                },
+                notice.text,
+              )
+              : null,
+            h('p', { className: 'cpw-note' }, label('promptLinkNote')),
+          )
+        }
+
+        const stepZeroDetails = parsed.stepZero
+          ? h(
+            'details',
+            { className: 'cpw-details' },
+            h(
+              'summary',
+              null,
+              h('span', null, label('stepZeroSummary')),
+              h('span', { className: 'cpw-details-hint' }, label('stepZeroHint')),
+            ),
+            h(
+              'div',
+              { className: 'cpw-details-body' },
+              h(
+                'p',
+                { className: 'cpw-zero-text' },
+                h('strong', null, `${parsed.stepZero.title}。`),
+                ' ',
+                renderInlineTokens(tokenizeInline(parsed.stepZero.body), 'stepzero', openLocal),
+              ),
+            ),
+          )
+          : null
+
+        const boundaryDetails = h(
+          'details',
+          { className: 'cpw-details' },
+          h(
+            'summary',
+            null,
+            h('span', null, label('boundaryTitle')),
+            h('span', { className: 'cpw-details-hint' }, label('boundaryCount').replace('{n}', String(parsed.boundary.length))),
+          ),
+          h(
+            'div',
+            { className: 'cpw-details-body' },
+            parsed.boundary.length === 0
+              ? h('p', { className: 'cpw-muted' }, label('boundaryEmpty'))
+              : h('ul', { className: 'cpw-rule-list' }, parsed.boundary.map((rule, index) => h(
+                'li',
+                { key: index, className: 'cpw-rule-item' },
+                renderInlineTokens(tokenizeInline(rule), `rule-${index}`, openLocal),
+              ))),
+          ),
+        )
+
+        body = h(
+          'div',
+          { className: 'cpw-layout' },
+          h('div', { className: 'cpw-side' }, rail, contextCard),
+          h('div', { className: 'cpw-main' }, detail, stepZeroDetails, boundaryDetails),
+        )
+      }
+
+      return h(
+        'div',
+        { className: 'cpw-root', 'data-dsh-control-plane-workbench': 'true' },
+        h('style', null, WB_CSS),
+        h(
+          'div',
+          { className: 'cpw-shell' },
+          h(
+            'div',
+            { className: 'cpw-top' },
+            h(
+              'div',
+              { className: 'cpw-brand' },
+              h(WorkbenchGlyph, { size: 22 }),
+              h(
+                'div',
+                { className: 'cpw-brand-copy' },
+                h('div', { className: 'cpw-eyebrow' }, label('eyebrow')),
+                h('h2', { className: 'cpw-title' }, label('title')),
+                h('p', { className: 'cpw-subtitle' }, label('subtitle')),
+              ),
+            ),
+            h(
+              'div',
+              { className: 'cpw-tools' },
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'cpw-btn cpw-btn-ghost',
+                  onClick: reload,
+                  disabled: docs.loading || !summaryLoaded,
+                  title: label('refresh'),
+                },
+                docs.loading || !summaryLoaded ? label('refreshBusy') : label('refresh'),
+              ),
+              h(
+                'button',
+                {
+                  type: 'button',
+                  className: 'cpw-btn',
+                  onClick: toggleFullscreen,
+                  title: label('fullscreenHint'),
+                },
+                label('fullscreen'),
+              ),
+            ),
+          ),
+          h(
+            'div',
+            { className: 'cpw-meta' },
+            summaryLoaded
+              ? h(
+                'span',
+                { className: `cpw-pill ${isControlPlane ? 'cpw-pill-main' : 'cpw-pill-warn'}` },
+                isControlPlane ? label('modeControlPlane') : label('modeOther'),
+              )
+              : null,
+            summary?.running ? h('span', { className: 'cpw-pill cpw-pill-warn' }, label('busy')) : null,
+            versionText !== '' ? h('span', { className: 'cpw-pill' }, `SKILL ${versionText}`) : null,
+            summary?.cwd ? h('span', { className: 'cpw-cwd', title: summary.cwd }, summary.cwd) : null,
+          ),
+          warnings.map((text, index) => h('p', { key: `workbench-warning-${index}`, className: 'cpw-warning' }, text)),
+          body,
+          h('p', { className: 'cpw-footer' }, label('footer')),
+        ),
+      )
+    }
+
     return {
       inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'sessions', 'remote', 'remote.workspaceFiles'],
       apply(ctx) {
@@ -1046,6 +2055,77 @@ window.__ModuleLoader__.load({
             openPanel: () => ctx.sidebarRight.openTab(TAB_KIND),
           }),
         }, OpenControlPlaneButton))
+
+        ctx.effect(() => ctx.locale.register(WB_NS, WB_DICTS), 'control-plane-workbench: dictionaries')
+        const tw = ctx.locale.bind(WB_NS)
+
+        ctx.effect(() => ctx.sidebarRightTabs.register({
+          id: WB_TAB_ID,
+          kind: WB_TAB_KIND,
+          priority: 'extension',
+          title: () => tw('title'),
+          guide: [{
+            id: WB_TAB_KIND,
+            order: 61,
+            title: () => tw('title'),
+            description: () => tw('subtitle'),
+          }],
+        }), 'control-plane-workbench: tab type')
+
+        ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({
+          name: 'sidebar.right.pane.tab',
+          key: WB_TAB_ID,
+          locale: WB_NS,
+          inject: sessionId => ({
+            sessionId,
+            label: key => tw(key),
+            getSummary: () => ctx.sessions.list.getSnapshot().byId[sessionId] ?? null,
+            subscribeList: listener => ctx.sessions.list.subscribe(listener),
+            getEntries: () => (ctx.sessions.binding(sessionId)?.eventSource.getSnapshot().entries ?? [])
+              .filter(entry => entry.type === 'event')
+              .map(entry => entry.event),
+            subscribeEvents: listener => ctx.sessions.binding(sessionId)?.eventSource.subscribe(listener) ?? (() => {}),
+            readFile: (path, range, signal) => ctx.remote.workspaceFiles.read(sessionId, path, range, signal),
+            openWorkspacePath: path => ctx.sidebarRight.openResource(sessionFileAddress(sessionId, path)),
+            appendToDraft: text => {
+              try {
+                const binding = ctx.sessions.binding(sessionId)
+                if (binding === undefined) return 'unavailable'
+                const conversation = binding.ctx.get('conversation')
+                if (conversation === undefined || conversation === null) return 'unavailable'
+                const result = conversation.input.requestDraftInitialization(binding, {
+                  prompt: text,
+                  whenDraftExists: 'append',
+                })
+                if (result === 'applied') {
+                  try { conversation.input.for(binding.ctx).focus() } catch (_error) { /* focus is best effort */ }
+                }
+                return result
+              } catch (_error) {
+                return 'unavailable'
+              }
+            },
+            toggleFullscreen: () => {
+              try {
+                if (ctx.sidebarRight.isFullscreen()) ctx.sidebarRight.exitFullscreen()
+                else ctx.sidebarRight.enterFullscreen()
+              } catch (_error) { /* the built-in strip controls remain available */ }
+            },
+          }),
+        }, ControlPlaneWorkbench))
+
+        ctx.slots.inject('conversation.input.left', () => ctx.slots.register({
+          name: 'conversation.input.left',
+          id: WB_TAB_ID,
+          order: 31,
+          locale: WB_NS,
+          inject: sessionId => ({
+            label: key => tw(key),
+            getPreset: () => ctx.sessions.list.getSnapshot().byId[sessionId]?.projectionValues?.agentPreset,
+            subscribe: listener => ctx.sessions.list.subscribe(listener),
+            openPanel: () => ctx.sidebarRight.openTab(WB_TAB_KIND),
+          }),
+        }, OpenWorkbenchButton))
       },
     }
   },

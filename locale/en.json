@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Control plane mode",
-    "description": "Adds Control plane to the mode selector. In this mode the main agent takes the 主AGENTS (控制面大师) role, reads 主AGENT.md first, and delegates with the subagent tool. The main agent's children use the standard preset and do not inherit its persona or conversation. Start a new session at the root of a control-plane repository containing 主AGENT.md; existing sessions do not switch automatically."
+    "description": "Adds Control plane to the mode selector. In this mode the main agent takes the 主AGENTS (控制面大师) role, reads 主AGENT.md first, and delegates with the subagent tool. The main agent's children use the standard preset and do not inherit its persona or conversation. Start a new session at the root of a control-plane repository containing 主AGENT.md; existing sessions do not switch automatically. The bundle also includes a read-only control-plane observation panel and a workbench for reading step prompts and appending them to the composer."
   }
 }
