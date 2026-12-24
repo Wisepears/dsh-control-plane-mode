@@ -33,14 +33,15 @@
 它显示：
 
 - 当前会话的模式与工作目录；
-- `主AGENT.md`、`AGENTS.md`、`OBJECTIVE.md`、`UNDERSTANDING.md`、`foundation/communication-core.md` 是否存在；
+- **最近一轮改动**：从当前会话的 `workspace/changes` 事件和 Host 的只读 `api/changes.summary` / `api/changes.diff` 路由读取实际文件改动。文件按行显示 `+新增` / `−删除`，点击文件行会展开增删行和内联差异预览；点击 **打开完整对比** 会打开 DSH 自带审查页，查看完整上下文和并排对比。没有差异快照时（例如 Host 重启后）会明确说明，而不是显示空数据。
 - `UNDERSTANDING.md` 中「下一轮主导」栏的当前内容；
+- 项目入口：`主AGENT.md`、`AGENTS.md`、`OBJECTIVE.md`、`UNDERSTANDING.md`、`foundation/communication-core.md`。每项说明它在控制面中的作用；存在项可直接点击，在右侧栏打开文件预览。
 - 当前会话的子 Agent 列表与运行状态；
-- 本轮通过 `write`、`edit`、`apply_patch` 直接写回的文件（仅主会话的调用，不含终端的间接修改）；
-- 当前会话已加载事件窗口里的最近工具动作。
 
 面板只读：它通过 `remote.workspaceFiles` 的只读方法读取文件，订阅已有的客户端会话事件与列表状态。`client.js` 不注册工具、提示词段、会话事件或消息，不调用会话发送接口，也不会把面板内容送给主 Agent 或子 Agent。`index.js` 的 Host 端为空实现，仅用于承载浏览器端模块。
 
-面板是观察窗口，不是控制面状态的权威来源：事件窗口可能不含更早的历史，步骤语义仍以会话和控制面原文为准。
+点击文件、展开差异、打开审查页都只是你的本地界面操作，不发送消息，也不改变模型上下文。
+
+面板是观察窗口，不是控制面状态的权威来源：改动摘要只保留最近一个已完成的顶层轮次，事件窗口可能不含更早的历史，步骤语义仍以会话和控制面原文为准。「最近一轮改动」来自 DSH 的 `workspace/changes` 记录：在 git 仓库里按轮次起止工作树比较；没有 git 或没有记录时可能只包含文件工具的编辑，终端的间接修改和未记录的子 Agent 编辑不会凭空出现。若当前会话不是「控制面」模式，面板仍可打开，但会提示这里显示的可能只是其他开发任务的改动。
 
 模式的声明和控制面板入口在 `cordis.patch.yml`，浏览器端面板在 `client.js`，显示元数据在 `locale/`，清单在 `package.json`。

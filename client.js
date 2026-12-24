@@ -22,19 +22,50 @@ window.__ModuleLoader__.load({
       zh: {
         title: '控制面',
         readonly: '只读',
-        subtitle: '只从当前会话事件和项目文件读取；不写入会话，也不进入主 Agent 或子 Agent 的上下文。',
+        subtitle: '只读观察面板：显示实际改动、项目入口和下一步主导。不写入会话，也不进入主 Agent 或子 Agent 的上下文。',
         open: '控制面',
         openHint: '打开控制面的只读观察面板',
         refresh: '刷新',
         reading: '读取中…',
         mode: '模式',
         modeControlPlane: '控制面',
-        notControlPlane: '当前会话不是「控制面」模式；下面显示的是这个工作区实际可读到的文件与会话事件。',
-        docs: '关键文件',
+        notControlPlane: '当前会话不是「控制面」模式。下面是这个工作区实际可读到的文件与会话改动，可能来自其他开发任务；要查看控制面轮次，请到控制面模式的会话里打开。',
+        docs: '项目入口',
+        docsHint: '点击存在项会在右侧栏打开文件预览。',
+        openDocHint: '打开文件预览',
+        docRoleMainAgent: '主 Agent 角色与接手规则',
+        docRoleAgents: '工作区说明与入口路由',
+        docRoleObjective: '项目目标与用户原话',
+        docRoleUnderstanding: '问题域理解与下一轮主导',
+        docRoleCommunication: '交流内核与工作流程',
         docsLoading: '正在检查项目文件…',
         draftPending: '新会话尚未开始；发送第一条消息后即可读取项目文件。',
         docMissing: '缺失',
         readFailed: '部分文件读取失败：',
+        changes: '最近一轮改动',
+        changesHint: '点击文件行展开增删内容；要查看完整上下文和并排对比，打开内置审查页。',
+        changesLoading: '正在读取已完成轮次的改动…',
+        changesNone: '还没有已完成的改动记录。',
+        changesPending: '新会话开始后这里会出现改动。',
+        changesMissing: '这一轮的改动快照已不可用（DSH 重启后会释放）。',
+        changesError: '暂时无法读取这一轮的改动摘要。',
+        changesEmpty: '与这一轮开始时相比，没有净文件变化。',
+        changesTurn: '轮次',
+        changesFiles: '个文件',
+        changesBinary: '二进制',
+        changesOversized: '文件过大',
+        changesTruncated: '摘要列出了部分文件；完整总数：',
+        changesLiveHint: '只显示最近一个已完成轮次；当前轮次结束时会出现新的记录。',
+        diffLoading: '正在加载差异…',
+        diffMissing: '该文件的差异快照已不可用。',
+        diffError: '差异加载失败。',
+        diffBinary: '这是二进制文件，不提供逐行差异。',
+        diffOversized: '文件超过快照大小限制，不提供逐行差异。',
+        diffBeforeMissing: '文件在这一轮被创建。',
+        diffAfterMissing: '文件在这一轮被删除。',
+        diffCoarse: '差异过大，DSH 按整文件替换方式显示。',
+        diffTruncated: '这里只显示部分差异行；打开完整对比查看全部内容。',
+        openReview: '打开完整对比',
         next: '下一步主导',
         nextLoading: '正在读取 UNDERSTANDING.md…',
         nextPending: '新会话开始后会显示这一栏。',
@@ -57,19 +88,50 @@ window.__ModuleLoader__.load({
       en: {
         title: 'Control plane',
         readonly: 'Read-only',
-        subtitle: 'Reads existing session events and project files only. It writes no session data and enters neither the main Agent nor any sub-Agent context.',
+        subtitle: 'Read-only view of actual changes, project entry points, and the next focus. It writes no session data and enters neither the main Agent nor any sub-Agent context.',
         open: 'Control plane',
         openHint: 'Open the read-only Control plane observation panel',
         refresh: 'Refresh',
         reading: 'Reading…',
         mode: 'Mode',
         modeControlPlane: 'Control plane',
-        notControlPlane: 'This session is not in the Control plane mode. The view below shows the files and session events actually available in this workspace.',
-        docs: 'Key files',
+        notControlPlane: 'This session is not in the Control plane mode. The files and changes shown come from this workspace and may belong to other work; open this panel from a Control plane session to follow a control-plane round.',
+        docs: 'Project entry points',
+        docsHint: 'Select an available entry to open its file preview in the right sidebar.',
+        openDocHint: 'Open file preview',
+        docRoleMainAgent: 'Main-Agent role and handoff rules',
+        docRoleAgents: 'Workspace instructions and entry routing',
+        docRoleObjective: 'Project goal and user quotes',
+        docRoleUnderstanding: 'Problem understanding and next focus',
+        docRoleCommunication: 'Communication core and workflow',
         docsLoading: 'Checking project files…',
         draftPending: 'This new session has not started yet. Project files become readable after its first message.',
         docMissing: 'missing',
         readFailed: 'Some files could not be read:',
+        changes: 'Latest turn changes',
+        changesHint: 'Select a file row to expand its added and removed lines. Open the built-in review for full context, side-by-side comparison, and actions.',
+        changesLoading: 'Reading the completed turn patch…',
+        changesNone: 'No completed change record yet.',
+        changesPending: 'Changes appear here after the new session starts.',
+        changesMissing: 'This turn’s change snapshot is no longer available (DSH releases it on restart).',
+        changesError: 'The change summary for this turn could not be read right now.',
+        changesEmpty: 'No net file changes compared with the start of this turn.',
+        changesTurn: 'Turn',
+        changesFiles: 'files',
+        changesBinary: 'binary',
+        changesOversized: 'too large',
+        changesTruncated: 'The summary lists only some files; complete total:',
+        changesLiveHint: 'Only the latest completed turn is shown; the current turn appears when it finishes.',
+        diffLoading: 'Loading difference…',
+        diffMissing: 'This file’s comparison snapshot is no longer available.',
+        diffError: 'Could not load the difference.',
+        diffBinary: 'This is a binary file; no line difference is available.',
+        diffOversized: 'The file exceeded the snapshot size limit; no line difference is available.',
+        diffBeforeMissing: 'The file was created in this turn.',
+        diffAfterMissing: 'The file was deleted in this turn.',
+        diffCoarse: 'The change was large, so DSH represents it as a whole-file replacement.',
+        diffTruncated: 'Only part of the difference is shown here; open the full comparison for everything.',
+        openReview: 'Open full comparison',
         next: 'Next focus',
         nextLoading: 'Reading UNDERSTANDING.md…',
         nextPending: 'This section appears after the new session starts.',
@@ -98,6 +160,13 @@ window.__ModuleLoader__.load({
       'UNDERSTANDING.md',
       'foundation/communication-core.md',
     ]
+    const DOC_ROLE_KEYS = {
+      '主AGENT.md': 'docRoleMainAgent',
+      'AGENTS.md': 'docRoleAgents',
+      'OBJECTIVE.md': 'docRoleObjective',
+      'UNDERSTANDING.md': 'docRoleUnderstanding',
+      'foundation/communication-core.md': 'docRoleCommunication',
+    }
 
     const S = {
       root: {
@@ -177,6 +246,88 @@ window.__ModuleLoader__.load({
       docDotOk: { width: '6px', height: '6px', borderRadius: '50%', background: 'var(--dsw-alias-state-success-primary)' },
       docDotMiss: { width: '6px', height: '6px', borderRadius: '50%', background: 'var(--dsw-alias-state-idle-primary)' },
       docMissingText: { textDecoration: 'line-through', opacity: 0.8 },
+      docButton: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '7px',
+        width: '100%',
+        minWidth: 0,
+        padding: '5px 6px',
+        border: '1px solid transparent',
+        borderRadius: '8px',
+        background: 'transparent',
+        color: 'var(--dsw-alias-label-primary)',
+        font: 'inherit',
+        fontSize: '12px',
+        textAlign: 'left',
+        cursor: 'pointer',
+      },
+      docButtonDisabled: { color: 'var(--dsw-alias-label-secondary)', cursor: 'default', opacity: 0.72 },
+      docName: { flex: '0 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+      docRole: { flex: '0 1 auto', marginLeft: 'auto', color: 'var(--dsw-alias-label-secondary)', fontSize: '11px', textAlign: 'right' },
+      changeList: { display: 'flex', flexDirection: 'column', gap: '5px', margin: 0, padding: 0, listStyle: 'none' },
+      changeItem: {
+        border: '1px solid var(--dsw-alias-border-l1)',
+        borderRadius: '9px',
+        overflow: 'hidden',
+        background: 'var(--dsw-alias-bg-layer-2)',
+      },
+      changeRow: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '7px',
+        width: '100%',
+        minWidth: 0,
+        padding: '6px 8px',
+        border: 'none',
+        background: 'transparent',
+        color: 'var(--dsw-alias-label-primary)',
+        font: 'inherit',
+        fontSize: '12px',
+        textAlign: 'left',
+        cursor: 'pointer',
+      },
+      chevron: { flex: '0 0 auto', width: '11px', color: 'var(--dsw-alias-label-secondary)', fontSize: '10px' },
+      added: { flex: '0 0 auto', color: 'var(--dsw-alias-state-success-primary)', fontSize: '11px', fontVariantNumeric: 'tabular-nums' },
+      deleted: { flex: '0 0 auto', color: 'var(--dsw-alias-state-error-primary)', fontSize: '11px', fontVariantNumeric: 'tabular-nums' },
+      changesHeadline: { display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '7px', fontSize: '12px' },
+      changesHeadlineMain: { fontWeight: 500 },
+      changeBody: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '7px',
+        padding: '7px 8px 9px',
+        borderTop: '1px solid var(--dsw-alias-border-l1)',
+        background: 'var(--dsw-alias-bg-layer-1)',
+      },
+      diffLines: {
+        margin: 0,
+        padding: '5px 0',
+        border: '1px solid var(--dsw-alias-border-l1)',
+        borderRadius: '7px',
+        background: 'var(--dsw-alias-bg-base)',
+        maxHeight: '260px',
+        overflow: 'auto',
+        fontFamily: 'ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace',
+        fontSize: '11px',
+        lineHeight: 1.5,
+        fontVariantNumeric: 'tabular-nums',
+      },
+      diffLine: { display: 'block', padding: '0 8px', whiteSpace: 'pre', color: 'var(--dsw-alias-label-secondary)' },
+      diffLineAdd: { display: 'block', padding: '0 8px', whiteSpace: 'pre', color: 'var(--dsw-alias-state-success-primary)' },
+      diffLineDel: { display: 'block', padding: '0 8px', whiteSpace: 'pre', color: 'var(--dsw-alias-state-error-primary)' },
+      diffHunk: { display: 'block', padding: '3px 8px 1px', whiteSpace: 'pre', color: 'var(--dsw-alias-label-secondary)', opacity: 0.85 },
+      buttonRow: { display: 'flex', flexWrap: 'wrap', gap: '7px', alignItems: 'center' },
+      actionButton: {
+        padding: '3px 9px',
+        border: '1px solid var(--dsw-alias-border-l1)',
+        borderRadius: '7px',
+        background: 'var(--dsw-alias-bg-layer-2)',
+        color: 'var(--dsw-alias-label-primary)',
+        font: 'inherit',
+        fontSize: '12px',
+        cursor: 'pointer',
+      },
       nextText: {
         margin: 0,
         padding: 0,
@@ -420,6 +571,237 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function encodeFileSegment(segment) {
+      return encodeURIComponent(segment).replace(/%3A/gi, ':')
+    }
+
+    function sessionFileAddress(sessionId, path) {
+      const normalized = String(path ?? '').replace(/\\/g, '/').replace(/^(?:\.\/)+/u, '')
+      return `dsh-resource://file/session/${encodeFileSegment(sessionId)}/${normalized.split('/').map(encodeFileSegment).join('/')}`
+    }
+
+    function isChangeSummary(value) {
+      if (value === null || typeof value !== 'object') return false
+      return Number.isSafeInteger(value.turn) && Number.isSafeInteger(value.total)
+        && Number.isFinite(value.added) && Number.isFinite(value.deleted)
+        && Array.isArray(value.files)
+        && value.files.every(file => file !== null && typeof file === 'object'
+          && typeof file.path === 'string' && typeof file.display === 'string'
+          && Number.isFinite(file.added) && Number.isFinite(file.deleted))
+    }
+
+    function isChangeDiff(value) {
+      if (value === null || typeof value !== 'object') return false
+      if (value.kind === 'binary' || value.kind === 'oversized') {
+        return typeof value.path === 'string' && typeof value.display === 'string'
+      }
+      if (value.kind !== 'text') return false
+      return Array.isArray(value.hunks) && value.hunks.every(hunk => hunk !== null && typeof hunk === 'object'
+        && Array.isArray(hunk.lines) && hunk.lines.every(line => typeof line === 'string'))
+    }
+
+    function RecentChanges(props) {
+      const { sessionId, event, label, refreshNonce, draft } = props
+      const eventSeq = event && Number.isSafeInteger(event.seq) ? event.seq : null
+      const eventTurn = event && Number.isSafeInteger(event.data?.turn) ? event.data.turn : null
+      const [summary, setSummary] = useState({ status: eventSeq === null ? 'none' : 'loading', value: null })
+      const [expanded, setExpanded] = useState(-1)
+      const [diffs, setDiffs] = useState({})
+
+      useEffect(() => {
+        setExpanded(-1)
+        setDiffs({})
+        if (eventSeq === null || eventTurn === null) {
+          setSummary({ status: 'none', value: null })
+          return undefined
+        }
+        const controller = new AbortController()
+        setSummary({ status: 'loading', value: null })
+        const query = new URLSearchParams({ sessionId, seq: String(eventSeq) })
+        fetch(`api/changes.summary?${query}`, { signal: controller.signal })
+          .then(async response => {
+            if (controller.signal.aborted) return
+            if (!response.ok) {
+              setSummary({ status: 'missing', value: null })
+              return
+            }
+            const value = await response.json()
+            if (controller.signal.aborted) return
+            setSummary(isChangeSummary(value) ? { status: 'ready', value } : { status: 'error', value: null })
+          })
+          .catch(() => {
+            if (!controller.signal.aborted) setSummary({ status: 'error', value: null })
+          })
+        return () => controller.abort()
+      }, [sessionId, eventSeq, eventTurn, refreshNonce])
+
+      const loadDiff = index => {
+        if (eventSeq === null) return
+        const key = `${eventSeq}:${index}`
+        const standing = diffs[key]
+        if (standing !== undefined && standing.status !== 'error') return
+        setDiffs(previous => ({ ...previous, [key]: { status: 'loading', value: null } }))
+        const query = new URLSearchParams({ sessionId, seq: String(eventSeq), index: String(index) })
+        fetch(`api/changes.diff?${query}`)
+          .then(async response => {
+            if (response.status === 404) {
+              setDiffs(previous => ({ ...previous, [key]: { status: 'missing', value: null } }))
+              return
+            }
+            if (!response.ok) throw new Error(`changes.diff ${response.status}`)
+            const value = await response.json()
+            setDiffs(previous => ({
+              ...previous,
+              [key]: isChangeDiff(value) ? { status: 'ready', value } : { status: 'error', value: null },
+            }))
+          })
+          .catch(() => {
+            setDiffs(previous => ({ ...previous, [key]: { status: 'error', value: null } }))
+          })
+      }
+
+      const diffContent = (index, file) => {
+        const key = `${eventSeq}:${index}`
+        const state = diffs[key]
+        if (state === undefined || state.status === 'loading') return h('p', { style: S.muted }, label('diffLoading'))
+        if (state.status === 'missing') return h('p', { style: S.muted }, label('diffMissing'))
+        if (state.status === 'error') return h('p', { style: S.muted }, label('diffError'))
+        const diff = state.value
+        if (diff.kind === 'binary') return h('p', { style: S.muted }, label('diffBinary'))
+        if (diff.kind === 'oversized') return h('p', { style: S.muted }, label('diffOversized'))
+        const rendered = []
+        let truncated = false
+        const MAX_LINES = 120
+        for (let hunkIndex = 0; hunkIndex < diff.hunks.length && !truncated; hunkIndex += 1) {
+          const hunk = diff.hunks[hunkIndex]
+          if (rendered.length >= MAX_LINES) {
+            truncated = true
+            break
+          }
+          rendered.push(h('span', {
+            key: `hunk-${hunkIndex}`,
+            style: S.diffHunk,
+          }, `@@ -${hunk.oldStart},${hunk.oldLines} +${hunk.newStart},${hunk.newLines} @@`))
+          for (let lineIndex = 0; lineIndex < hunk.lines.length; lineIndex += 1) {
+            if (rendered.length >= MAX_LINES) {
+              truncated = true
+              break
+            }
+            const line = hunk.lines[lineIndex]
+            const marker = line[0]
+            rendered.push(h('span', {
+              key: `line-${hunkIndex}-${lineIndex}`,
+              style: marker === '+' ? S.diffLineAdd : marker === '-' ? S.diffLineDel : S.diffLine,
+            }, line))
+          }
+        }
+        return h(
+          React.Fragment,
+          null,
+          diff.before === false ? h('p', { style: S.footnote }, label('diffBeforeMissing')) : null,
+          diff.after === false ? h('p', { style: S.footnote }, label('diffAfterMissing')) : null,
+          diff.coarse === true ? h('p', { style: S.footnote }, label('diffCoarse')) : null,
+          rendered.length > 0
+            ? h('div', { style: S.diffLines, role: 'group', 'aria-label': `${file.display} diff` }, rendered)
+            : h('p', { style: S.muted }, label('changesEmpty')),
+          truncated ? h('p', { style: S.footnote }, label('diffTruncated')) : null,
+          h('div', { style: S.buttonRow },
+            h('button', {
+              type: 'button',
+              style: S.actionButton,
+              onClick: () => props.openReview(eventSeq, summary.value.turn, index),
+            }, label('openReview')),
+          ),
+        )
+      }
+
+      let content
+      let count
+      if (summary.status === 'loading') {
+        content = h('p', { style: S.muted, role: 'status' }, label('changesLoading'))
+      } else if (summary.status === 'none') {
+        content = h('p', { style: S.muted }, label(draft ? 'changesPending' : 'changesNone'))
+      } else if (summary.status === 'missing') {
+        content = h('p', { style: S.muted }, label('changesMissing'))
+      } else if (summary.status === 'error') {
+        content = h('p', { style: S.muted }, label('changesError'))
+      } else {
+        const value = summary.value
+        count = `+${value.added} −${value.deleted}`
+        const rows = value.files.map((file, index) => {
+          const open = expanded === index
+          const unavailable = file.binary === true || file.oversized === true
+          return h(
+            'li',
+            { key: `${file.display}-${index}`, style: S.changeItem },
+            h(
+              'button',
+              {
+                type: 'button',
+                style: S.changeRow,
+                'aria-expanded': open,
+                title: file.path,
+                onClick: () => {
+                  if (open) {
+                    setExpanded(-1)
+                  } else {
+                    setExpanded(index)
+                    if (!unavailable) loadDiff(index)
+                  }
+                },
+              },
+              h('span', { style: S.chevron, 'aria-hidden': true }, open ? '▾' : '▸'),
+              h('span', { style: S.rowMain }, file.display),
+              unavailable
+                ? h('span', { style: S.rowSub }, label(file.binary === true ? 'changesBinary' : 'changesOversized'))
+                : h(React.Fragment, null,
+                  h('span', { style: S.added }, `+${file.added}`),
+                  h('span', { style: S.deleted }, `−${file.deleted}`),
+                ),
+            ),
+            open
+              ? h('div', { style: S.changeBody },
+                unavailable
+                  ? h(React.Fragment, null,
+                    h('p', { style: S.muted }, label(file.binary === true ? 'diffBinary' : 'diffOversized')),
+                    h('div', { style: S.buttonRow },
+                      h('button', {
+                        type: 'button',
+                        style: S.actionButton,
+                        onClick: () => props.openReview(eventSeq, value.turn, index),
+                      }, label('openReview')),
+                    ),
+                  )
+                  : diffContent(index, file),
+              )
+              : null,
+          )
+        })
+        content = h(
+          React.Fragment,
+          null,
+          h('div', { style: S.changesHeadline },
+            h('span', { style: S.changesHeadlineMain }, `${label('changesTurn')} ${value.turn}`),
+            h('span', { style: S.added }, `+${value.added}`),
+            h('span', { style: S.deleted }, `−${value.deleted}`),
+            h('span', { style: S.rowSub }, `${value.files.length}/${value.total} ${label('changesFiles')}`),
+          ),
+          value.files.length === 0
+            ? h('p', { style: S.muted }, label('changesEmpty'))
+            : h(React.Fragment, null,
+              h('p', { style: S.footnote }, label('changesHint')),
+              h('ul', { style: S.changeList }, rows),
+            ),
+          value.total > value.files.length
+            ? h('p', { style: S.footnote }, `${label('changesTruncated')} ${value.total}`)
+            : null,
+          h('p', { style: S.footnote }, label('changesLiveHint')),
+        )
+      }
+
+      return sectionCard(label('changes'), count, content)
+    }
+
     function ControlPlanePanel(props) {
       const sessionId = props.sessionId
       const [summary, setSummary] = useState(null)
@@ -519,16 +901,31 @@ window.__ModuleLoader__.load({
       const label = key => tFor(props, key)
       const presetId = summary?.projectionValues?.agentPreset
       const cwd = summary?.cwd
-      const view = summarize(events, cwd)
       const modeText = presetId === 'control-plane' ? label('modeControlPlane') : (presetId || '—')
+      let latestChange = null
+      for (const event of events) {
+        if (event?.type !== 'workspace/changes') continue
+        if (!Number.isSafeInteger(event.seq) || !Number.isSafeInteger(event.data?.turn)) continue
+        if (latestChange === null || event.seq > latestChange.seq) latestChange = event
+      }
 
-      const docChips = DOC_PATHS.map(path => {
+      const docButtons = DOC_PATHS.map(path => {
         const exists = docs.files[path]
+        const role = DOC_ROLE_KEYS[path] ? label(DOC_ROLE_KEYS[path]) : ''
         return h(
-          'span',
-          { key: path, style: { ...S.docChip, ...(exists === false ? S.docMissingText : {}) }, title: exists === false ? `${path} · ${label('docMissing')}` : path },
+          'button',
+          {
+            key: path,
+            type: 'button',
+            disabled: exists !== true,
+            style: { ...S.docButton, ...(exists !== true ? S.docButtonDisabled : {}) },
+            title: exists === true ? `${path} · ${label('openDocHint')}` : `${path} · ${label('docMissing')}`,
+            'aria-label': exists === true ? `${label('openDocHint')}: ${path}` : `${path} · ${label('docMissing')}`,
+            onClick: exists === true ? () => props.openWorkspacePath(path) : undefined,
+          },
           h('span', { style: exists === true ? S.docDotOk : S.docDotMiss }),
-          exists === true ? path : `${path} · ${label('docMissing')}`,
+          h('span', { style: S.docName }, path),
+          h('span', { style: S.docRole }, exists === true ? role : `${label('docMissing')} · ${role}`),
         )
       })
 
@@ -547,26 +944,6 @@ window.__ModuleLoader__.load({
           h('span', { style: child.running ? S.dotOn : S.dot }),
           h('span', { style: S.rowMain, title: child.title }, child.title),
           h('span', { style: S.rowSub }, child.running ? label('childRunning') : label('childIdle')),
-        )))
-
-      const writeList = view.writes.length === 0
-        ? h('p', { style: S.muted }, label('noWritebacks'))
-        : h('ul', { style: S.list }, view.writes.map(item => h(
-          'li', { key: item.key, style: S.row },
-          h('span', { style: S.mono }, formatTime(item.time)),
-          h('span', { style: S.rowMain, title: item.path }, item.path),
-          h('span', { style: S.rowSub }, item.action),
-        )))
-
-      const actionList = view.actions.length === 0
-        ? h('p', { style: S.muted }, label('noActions'))
-        : h('ul', { style: S.list }, view.actions.map(item => h(
-          'li', { key: item.key, style: S.row },
-          h('span', { style: S.mono }, formatTime(item.time)),
-          h('span', { style: S.rowMain, title: item.detail ? `${item.name} · ${item.detail}` : item.name },
-            h('span', null, item.name),
-            item.detail ? h('span', { style: S.rowSub }, item.detail) : null,
-          ),
         )))
 
       return h(
@@ -590,29 +967,25 @@ window.__ModuleLoader__.load({
         presetId !== 'control-plane'
           ? h('p', { style: S.warning, role: 'note' }, label('notControlPlane'))
           : null,
+        h(RecentChanges, {
+          sessionId: props.sessionId,
+          event: latestChange,
+          label,
+          refreshNonce,
+          draft: sessionBlank,
+          openReview: props.openReview,
+        }),
+        sectionCard(label('next'), undefined, nextContent),
         sectionCard(label('docs'), undefined,
           docs.loading ? h('p', { style: S.muted }, label('docsLoading'))
             : docs.draft ? h('p', { style: S.muted }, label('draftPending'))
               : h(React.Fragment, null,
-            h('div', { style: S.docList }, docChips),
+            h('p', { style: S.footnote }, label('docsHint')),
+            h('div', { style: S.list }, docButtons),
             docs.diagnostic ? h('p', { style: S.footnote, role: 'note' }, `${label('readFailed')} ${docs.diagnostic}`) : null,
           ),
         ),
-        sectionCard(label('next'), undefined, nextContent),
         sectionCard(label('children'), String(children.length), childrenList),
-        sectionCard(
-          label('writebacks'),
-          String(view.writeCount),
-          h(React.Fragment, null, writeList,
-            h('p', { style: S.footnote }, label('writebacksFootnote')),
-            view.writeCount > view.writes.length ? h('p', { style: S.footnote }, label('writebacksDedup')) : null,
-          ),
-        ),
-        sectionCard(
-          label('actions'),
-          undefined,
-          h(React.Fragment, null, actionList, h('p', { style: S.footnote }, label('actionsFootnote'))),
-        ),
       )
     }
 
@@ -653,6 +1026,11 @@ window.__ModuleLoader__.load({
             subscribeEvents: listener => ctx.sessions.binding(sessionId)?.eventSource.subscribe(listener) ?? (() => {}),
             statFile: (path, signal) => ctx.remote.workspaceFiles.stat(sessionId, path, signal),
             readFile: (path, range, signal) => ctx.remote.workspaceFiles.read(sessionId, path, range, signal),
+            openWorkspacePath: path => ctx.sidebarRight.openResource(sessionFileAddress(sessionId, path)),
+            openReview: (seq, turn, index) => ctx.sidebarRight.openResource(
+              `dsh-resource://changes-review/session/${encodeURIComponent(sessionId)}/${seq}/${turn}`,
+              { params: { index } },
+            ),
           }),
         }, ControlPlanePanel))
 
